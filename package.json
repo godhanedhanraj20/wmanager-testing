@@ -1,0 +1,39 @@
+{
+  "name": "wardrobe-manager-bot",
+  "version": "1.0.0",
+  "description": "A Telegram-only wardrobe management bot with deterministic outfit recommendations. Built on Vercel serverless + MongoDB Atlas free tier.",
+  "private": true,
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "compile": "tsc",
+    "build": "tsc",
+    "dev": "tsx watch src/server.ts",
+    "type-check": "tsc --noEmit",
+    "lint": "tsc --noEmit --pretty",
+    "clean": "rm -rf dist",
+    "start": "node dist/src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "mongodb": "^6.12.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^20.17.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0",
+    "vercel": "^39.0.0"
+  },
+  "keywords": [
+    "telegram-bot",
+    "wardrobe-manager",
+    "outfit-recommendation",
+    "serverless",
+    "vercel",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}

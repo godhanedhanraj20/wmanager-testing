@@ -1,0 +1,35 @@
+{
+  "name": "Wardrobe Manager Bot",
+  "description": "A Telegram-only wardrobe management bot with deterministic outfit recommendations.",
+  "repository": "https://github.com/godhanedhanraj20/wardrobe-manager",
+  "keywords": ["node", "telegram", "bot", "wardrobe"],
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your Telegram Bot API Token from BotFather",
+      "required": true
+    },
+    "MONGODB_URI": {
+      "description": "MongoDB Atlas connection string",
+      "required": true
+    },
+    "WEBHOOK_SECRET": {
+      "description": "A secure random string to verify incoming Telegram webhooks",
+      "required": true
+    },
+    "CRON_SECRET": {
+      "description": "A secure random string to authorize cron requests (required if using external scheduler)",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}
