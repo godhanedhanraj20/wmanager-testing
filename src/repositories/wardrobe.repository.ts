@@ -3,6 +3,14 @@ import { getDb } from '../config/database';
 import { IWardrobeItem } from '../models/wardrobe-item.model';
 import { logger } from '../utils/logger';
 
+/**
+ * WardrobeRepository
+ *
+ * Purpose: Data access layer for WardrobeItems.
+ * Responsibilities: Abstraction over MongoDB collections.
+ * Dependencies: MongoDB driver
+ * Thread safety assumptions: Safe for concurrent use.
+ */
 export class WardrobeRepository {
   private static COLLECTION_NAME = 'wardrobe_items';
 

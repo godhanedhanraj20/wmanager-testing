@@ -3,6 +3,14 @@ import { getDb } from '../config/database';
 import { IWearHistory } from '../models/wear-history.model';
 import { logger } from '../utils/logger';
 
+/**
+ * WearHistoryRepository
+ *
+ * Purpose: Data access layer for WearHistory.
+ * Responsibilities: Append-only inserts and recency lookups.
+ * Dependencies: MongoDB driver
+ * Thread safety assumptions: Safe.
+ */
 export class WearHistoryRepository {
   private static COLLECTION_NAME = 'wear_history';
 
@@ -38,7 +46,7 @@ export class WearHistoryRepository {
     const collection = await this.getCollection();
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - days);
-    
+
     return collection.find({
       userId,
       wearDate: { $gte: cutoffDate }

@@ -10,7 +10,7 @@ async function startServer() {
   try {
     logger.info('Initializing database connection...');
     await getDb();
-    
+
     // Ensure critical indexes are created on startup
     await UserRepository.setupIndexes();
     await CombinationRepository.setupIndexes();

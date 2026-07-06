@@ -3,6 +3,14 @@ import { getDb } from '../config/database';
 import { IRecommendationHistory } from '../models/recommendation-history.model';
 import { logger } from '../utils/logger';
 
+/**
+ * RecommendationHistoryRepository
+ *
+ * Purpose: Data access layer for RecommendationHistory.
+ * Responsibilities: Logging engine decisions and feedback.
+ * Dependencies: MongoDB driver
+ * Thread safety assumptions: Safe.
+ */
 export class RecommendationHistoryRepository {
   private static COLLECTION_NAME = 'recommendation_history';
 
